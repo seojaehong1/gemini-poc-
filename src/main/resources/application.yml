@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: gemini-poc
+  threads:
+    virtual:
+      enabled: true  # Java 21 Virtual Threads 활성화
+
+server:
+  port: 8080
+
+gemini:
+  api:
+    key: ${GEMINI_API_KEY}
+    base-url: https://generativelanguage.googleapis.com
+    model: gemini-1.5-flash
+    timeout:
+      connect: 10
+      read: 60
+
+logging:
+  level:
+    com.modulelink.gemini: DEBUG
